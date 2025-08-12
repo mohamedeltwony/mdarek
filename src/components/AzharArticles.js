@@ -1,6 +1,12 @@
-import Image from "next/image";
+'use client'
+import { useState, useEffect } from 'react'
+import Image from "next/image"
+import Link from 'next/link'
+import { wordpressAPI } from '../lib/wordpress-api'
+import { formatDate } from '../lib/wordpress-utils'
 
-const articles = [
+// Fallback static data
+const fallbackArticles = [
   {
     id: 1,
     category: "القضية الفلسطينية",
@@ -55,9 +61,97 @@ const articles = [
     image: "/image/article6.jpeg",
     authorImage: "/image/writer6.jpeg",
   },
-];
+]
 
 export default function AzharArticles() {
+  const [articles, setArticles] = useState(fallbackArticles)
+  const [loading, setLoading] = useState(true)
+  const [error, setError] = useState(null)
+
+  useEffect(() => {
+    const fetchAzharArticles = async () => {
+      try {
+        setLoading(true)
+        setError(null)
+        
+        // Fetch Azhar articles from WordPress
+        const azharData = await wordpressAPI.getAzharArticles({ per_page: 6 })
+        
+        if (azharData && azharData.length > 0) {
+          // Process the articles data with dynamic image loading
+          const processedArticles = await Promise.all(
+            azharData.map(async (article) => {
+              let featuredImage = '/image/article1.jpeg' // Default fallback
+              
+              if (article.featured_media) {
+                try {
+                  const media = await wordpressAPI.getMedia(article.featured_media)
+                  if (media?.source_url) {
+                    featuredImage = media.source_url
+                  }
+                } catch (err) {
+                  console.warn('Failed to fetch Azhar article featured image:', err)
+                }
+              }
+
+              return {
+                id: article.id,
+                title: article.title?.rendered || article.title || 'عنوان غير متوفر',
+                category: article.acf?.azhar_category || article.categories?.[0]?.name || 'مقالات الأزهر',
+                author: article.acf?.author_name || article.author?.name || 'باحث أزهري',
+                date: formatDate(article.date),
+                image: featuredImage,
+                authorImage: '/image/writer1.jpeg', // Default author image
+                slug: article.slug
+              }
+            })
+          )
+          
+          setArticles(processedArticles)
+        } else {
+          // Use fallback data if no articles found
+          setArticles(fallbackArticles)
+        }
+      } catch (err) {
+        console.error('Error fetching Azhar articles:', err)
+        setError(err.message)
+        // Use fallback data on error
+        setArticles(fallbackArticles)
+      } finally {
+        setLoading(false)
+      }
+    }
+
+    fetchAzharArticles()
+  }, [])
+
+  if (loading) {
+    return (
+      <section className="py-0">
+        <div className="w-full flex flex-col items-center py-0 px-4" dir="rtl">
+          <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-3 w-full max-w-7xl">
+            {[...Array(6)].map((_, index) => (
+              <div key={index} className="bg-white dark:bg-gray-800 rounded-xl overflow-hidden shadow-lg animate-pulse">
+                <div className="h-52 bg-gray-300 dark:bg-gray-600"></div>
+                <div className="p-5">
+                  <div className="h-4 bg-gray-300 dark:bg-gray-600 rounded mb-2"></div>
+                  <div className="h-4 bg-gray-300 dark:bg-gray-600 rounded w-3/4 mb-4"></div>
+                  <div className="flex items-center gap-3">
+                    <div className="w-9 h-9 bg-gray-300 dark:bg-gray-600 rounded-full"></div>
+                    <div className="flex-1">
+                      <div className="h-3 bg-gray-300 dark:bg-gray-600 rounded mb-1"></div>
+                      <div className="h-3 bg-gray-300 dark:bg-gray-600 rounded w-1/2"></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+    )
+  }
+
   return (
     <section className="py-0">
       <div
@@ -65,9 +159,10 @@ export default function AzharArticles() {
         dir="rtl">
         <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-3 w-full max-w-7xl">
           {articles.map((article) => (
-            <div
+            <Link
               key={article.id}
-              className="bg-white dark:bg-gray-800 rounded-xl overflow-hidden shadow-lg hover:shadow-2xl transition-all duration-300 transform hover:-translate-y-2"
+              href={`/azhar-article/${article.slug || article.id}`}
+              className="bg-white dark:bg-gray-800 rounded-xl overflow-hidden shadow-lg hover:shadow-2xl transition-all duration-300 transform hover:-translate-y-2 block"
             >
               {/* Article image */}
               <div className="relative h-52 w-full overflow-hidden group">
@@ -104,12 +199,12 @@ export default function AzharArticles() {
                       <p className="text-xs opacity-75">{article.date}</p>
                     </div>
                   </div>
-                  <button className="text-gray-400 hover:text-orange-500 transition-colors text-xl font-bold">
+                  <span className="text-gray-400 hover:text-orange-500 transition-colors text-xl font-bold">
                     ⋮
-                  </button>
+                  </span>
                 </div>
               </div>
-            </div>
+            </Link>
           ))}
         </div>
       </div>

@@ -10,6 +10,7 @@ import EventSchedule from '../components/EventSchedule'
 import Magazine from '@/components/Magazine'
 import AzharArticles from '@/components/AzharArticles'
 
+
 const currentIssue = {
   title: "مجلة ما بعد الطوفان",
   subtitle: "الاصدار #15 - شتاء 2024",
@@ -127,6 +128,8 @@ export default function HomePage() {
           <EventSchedule />
         </div>
       </section>
+
+
     </div>
   )
 }

@@ -1,20 +1,234 @@
 {
   "pages": {
-    "/page": [
-      "static/chunks/webpack.js",
-      "static/chunks/main-app.js",
-      "static/chunks/app/page.js"
+    "/_not-found/page": [
+      "static/chunks/webpack-a487581233faec3e.js",
+      "static/chunks/fd9d1056-03eebc0f1463ed16.js",
+      "static/chunks/117-bab84275528691e7.js",
+      "static/chunks/main-app-5a6c1dcf636c5268.js",
+      "static/chunks/app/_not-found/page-ab089cec749bccd4.js"
     ],
     "/layout": [
-      "static/chunks/webpack.js",
-      "static/chunks/main-app.js",
-      "static/css/app/layout.css",
-      "static/chunks/app/layout.js"
+      "static/chunks/webpack-a487581233faec3e.js",
+      "static/chunks/fd9d1056-03eebc0f1463ed16.js",
+      "static/chunks/117-bab84275528691e7.js",
+      "static/chunks/main-app-5a6c1dcf636c5268.js",
+      "static/css/05e473068ac96d77.css",
+      "static/chunks/878-04ebf795a00d9c83.js",
+      "static/chunks/972-ac68a63407b5f036.js",
+      "static/chunks/app/layout-4deab75a105bf75a.js"
+    ],
+    "/about/page": [
+      "static/chunks/webpack-a487581233faec3e.js",
+      "static/chunks/fd9d1056-03eebc0f1463ed16.js",
+      "static/chunks/117-bab84275528691e7.js",
+      "static/chunks/main-app-5a6c1dcf636c5268.js",
+      "static/chunks/878-04ebf795a00d9c83.js",
+      "static/chunks/972-ac68a63407b5f036.js",
+      "static/chunks/app/about/page-ad5b9926a148af10.js"
+    ],
+    "/azhar-article/[slug]/page": [
+      "static/chunks/webpack-a487581233faec3e.js",
+      "static/chunks/fd9d1056-03eebc0f1463ed16.js",
+      "static/chunks/117-bab84275528691e7.js",
+      "static/chunks/main-app-5a6c1dcf636c5268.js",
+      "static/chunks/878-04ebf795a00d9c83.js",
+      "static/chunks/app/azhar-article/[slug]/page-31164138e110e15b.js"
+    ],
+    "/azhar-article/[slug]/not-found": [
+      "static/chunks/webpack-a487581233faec3e.js",
+      "static/chunks/fd9d1056-03eebc0f1463ed16.js",
+      "static/chunks/117-bab84275528691e7.js",
+      "static/chunks/main-app-5a6c1dcf636c5268.js",
+      "static/chunks/app/azhar-article/[slug]/not-found-667cb6c42961f852.js"
+    ],
+    "/author/[slug]/page": [
+      "static/chunks/webpack-a487581233faec3e.js",
+      "static/chunks/fd9d1056-03eebc0f1463ed16.js",
+      "static/chunks/117-bab84275528691e7.js",
+      "static/chunks/main-app-5a6c1dcf636c5268.js",
+      "static/chunks/878-04ebf795a00d9c83.js",
+      "static/chunks/app/author/[slug]/page-0e7bd8f6ac8ac827.js"
+    ],
+    "/author/[slug]/not-found": [
+      "static/chunks/webpack-a487581233faec3e.js",
+      "static/chunks/fd9d1056-03eebc0f1463ed16.js",
+      "static/chunks/117-bab84275528691e7.js",
+      "static/chunks/main-app-5a6c1dcf636c5268.js",
+      "static/chunks/app/author/[slug]/not-found-2a5765ed9fe41298.js"
+    ],
+    "/azhar-articles/page": [
+      "static/chunks/webpack-a487581233faec3e.js",
+      "static/chunks/fd9d1056-03eebc0f1463ed16.js",
+      "static/chunks/117-bab84275528691e7.js",
+      "static/chunks/main-app-5a6c1dcf636c5268.js",
+      "static/chunks/878-04ebf795a00d9c83.js",
+      "static/chunks/972-ac68a63407b5f036.js",
+      "static/chunks/145-a14c06eba457d2b2.js",
+      "static/chunks/app/azhar-articles/page-13d1438d4b054f53.js"
+    ],
+    "/category/critical-perspectives/page": [
+      "static/chunks/webpack-a487581233faec3e.js",
+      "static/chunks/fd9d1056-03eebc0f1463ed16.js",
+      "static/chunks/117-bab84275528691e7.js",
+      "static/chunks/main-app-5a6c1dcf636c5268.js",
+      "static/chunks/app/category/critical-perspectives/page-fe64d512c0d961b6.js"
+    ],
+    "/category/geopolitics/page": [
+      "static/chunks/webpack-a487581233faec3e.js",
+      "static/chunks/fd9d1056-03eebc0f1463ed16.js",
+      "static/chunks/117-bab84275528691e7.js",
+      "static/chunks/main-app-5a6c1dcf636c5268.js",
+      "static/chunks/app/category/geopolitics/page-891434d3ebb85ce6.js"
+    ],
+    "/category/islamic-studies/page": [
+      "static/chunks/webpack-a487581233faec3e.js",
+      "static/chunks/fd9d1056-03eebc0f1463ed16.js",
+      "static/chunks/117-bab84275528691e7.js",
+      "static/chunks/main-app-5a6c1dcf636c5268.js",
+      "static/chunks/app/category/islamic-studies/page-88715d83e87997d5.js"
+    ],
+    "/category/future-studies/page": [
+      "static/chunks/webpack-a487581233faec3e.js",
+      "static/chunks/fd9d1056-03eebc0f1463ed16.js",
+      "static/chunks/117-bab84275528691e7.js",
+      "static/chunks/main-app-5a6c1dcf636c5268.js",
+      "static/chunks/app/category/future-studies/page-b7ce7242ab080c9f.js"
+    ],
+    "/category/articles/page": [
+      "static/chunks/webpack-a487581233faec3e.js",
+      "static/chunks/fd9d1056-03eebc0f1463ed16.js",
+      "static/chunks/117-bab84275528691e7.js",
+      "static/chunks/main-app-5a6c1dcf636c5268.js",
+      "static/chunks/app/category/articles/page-890ffe102649d90e.js"
+    ],
+    "/category/page": [
+      "static/chunks/webpack-a487581233faec3e.js",
+      "static/chunks/fd9d1056-03eebc0f1463ed16.js",
+      "static/chunks/117-bab84275528691e7.js",
+      "static/chunks/main-app-5a6c1dcf636c5268.js",
+      "static/chunks/app/category/page-0042b5fed21b42ee.js"
+    ],
+    "/category/post-colonial-studies/page": [
+      "static/chunks/webpack-a487581233faec3e.js",
+      "static/chunks/fd9d1056-03eebc0f1463ed16.js",
+      "static/chunks/117-bab84275528691e7.js",
+      "static/chunks/main-app-5a6c1dcf636c5268.js",
+      "static/chunks/app/category/post-colonial-studies/page-3eda5eaba711854b.js"
+    ],
+    "/category/studies-analyses/page": [
+      "static/chunks/webpack-a487581233faec3e.js",
+      "static/chunks/fd9d1056-03eebc0f1463ed16.js",
+      "static/chunks/117-bab84275528691e7.js",
+      "static/chunks/main-app-5a6c1dcf636c5268.js",
+      "static/chunks/app/category/studies-analyses/page-ba23f6c0a466b6c6.js"
+    ],
+    "/contact/page": [
+      "static/chunks/webpack-a487581233faec3e.js",
+      "static/chunks/fd9d1056-03eebc0f1463ed16.js",
+      "static/chunks/117-bab84275528691e7.js",
+      "static/chunks/main-app-5a6c1dcf636c5268.js",
+      "static/chunks/app/contact/page-61a3d93dcc94d8dd.js"
+    ],
+    "/events/[slug]/page": [
+      "static/chunks/webpack-a487581233faec3e.js",
+      "static/chunks/fd9d1056-03eebc0f1463ed16.js",
+      "static/chunks/117-bab84275528691e7.js",
+      "static/chunks/main-app-5a6c1dcf636c5268.js",
+      "static/chunks/878-04ebf795a00d9c83.js",
+      "static/chunks/app/events/[slug]/page-2bf0de95a6420624.js"
+    ],
+    "/events/page": [
+      "static/chunks/webpack-a487581233faec3e.js",
+      "static/chunks/fd9d1056-03eebc0f1463ed16.js",
+      "static/chunks/117-bab84275528691e7.js",
+      "static/chunks/main-app-5a6c1dcf636c5268.js",
+      "static/chunks/878-04ebf795a00d9c83.js",
+      "static/chunks/972-ac68a63407b5f036.js",
+      "static/chunks/145-a14c06eba457d2b2.js",
+      "static/chunks/app/events/page-252ed45874a6da23.js"
+    ],
+    "/event/[slug]/page": [
+      "static/chunks/webpack-a487581233faec3e.js",
+      "static/chunks/fd9d1056-03eebc0f1463ed16.js",
+      "static/chunks/117-bab84275528691e7.js",
+      "static/chunks/main-app-5a6c1dcf636c5268.js",
+      "static/chunks/878-04ebf795a00d9c83.js",
+      "static/chunks/app/event/[slug]/page-0b287f71e7367b63.js"
+    ],
+    "/event/[slug]/not-found": [
+      "static/chunks/webpack-a487581233faec3e.js",
+      "static/chunks/fd9d1056-03eebc0f1463ed16.js",
+      "static/chunks/117-bab84275528691e7.js",
+      "static/chunks/main-app-5a6c1dcf636c5268.js",
+      "static/chunks/app/event/[slug]/not-found-da98695e64e4322c.js"
+    ],
+    "/magazine/[slug]/page": [
+      "static/chunks/webpack-a487581233faec3e.js",
+      "static/chunks/fd9d1056-03eebc0f1463ed16.js",
+      "static/chunks/117-bab84275528691e7.js",
+      "static/chunks/main-app-5a6c1dcf636c5268.js",
+      "static/chunks/878-04ebf795a00d9c83.js",
+      "static/chunks/app/magazine/[slug]/page-4d50a5b1f8b61f0d.js"
+    ],
+    "/magazine/[slug]/not-found": [
+      "static/chunks/webpack-a487581233faec3e.js",
+      "static/chunks/fd9d1056-03eebc0f1463ed16.js",
+      "static/chunks/117-bab84275528691e7.js",
+      "static/chunks/main-app-5a6c1dcf636c5268.js",
+      "static/chunks/app/magazine/[slug]/not-found-7bbfc222c47cd7c4.js"
+    ],
+    "/publications/books/page": [
+      "static/chunks/webpack-a487581233faec3e.js",
+      "static/chunks/fd9d1056-03eebc0f1463ed16.js",
+      "static/chunks/117-bab84275528691e7.js",
+      "static/chunks/main-app-5a6c1dcf636c5268.js",
+      "static/chunks/app/publications/books/page-0994718462c06611.js"
+    ],
+    "/page": [
+      "static/chunks/webpack-a487581233faec3e.js",
+      "static/chunks/fd9d1056-03eebc0f1463ed16.js",
+      "static/chunks/117-bab84275528691e7.js",
+      "static/chunks/main-app-5a6c1dcf636c5268.js",
+      "static/chunks/878-04ebf795a00d9c83.js",
+      "static/chunks/972-ac68a63407b5f036.js",
+      "static/chunks/145-a14c06eba457d2b2.js",
+      "static/chunks/app/page-bf0e6e57245dea36.js"
+    ],
+    "/post/[slug]/page": [
+      "static/chunks/webpack-a487581233faec3e.js",
+      "static/chunks/fd9d1056-03eebc0f1463ed16.js",
+      "static/chunks/117-bab84275528691e7.js",
+      "static/chunks/main-app-5a6c1dcf636c5268.js",
+      "static/chunks/878-04ebf795a00d9c83.js",
+      "static/chunks/972-ac68a63407b5f036.js",
+      "static/chunks/app/post/[slug]/page-6a812dc2b135b48d.js"
+    ],
+    "/post/[slug]/not-found": [
+      "static/chunks/webpack-a487581233faec3e.js",
+      "static/chunks/fd9d1056-03eebc0f1463ed16.js",
+      "static/chunks/117-bab84275528691e7.js",
+      "static/chunks/main-app-5a6c1dcf636c5268.js",
+      "static/chunks/972-ac68a63407b5f036.js",
+      "static/chunks/app/post/[slug]/not-found-7c4f136253e70c23.js"
+    ],
+    "/product/[slug]/page": [
+      "static/chunks/webpack-a487581233faec3e.js",
+      "static/chunks/fd9d1056-03eebc0f1463ed16.js",
+      "static/chunks/117-bab84275528691e7.js",
+      "static/chunks/main-app-5a6c1dcf636c5268.js",
+      "static/chunks/878-04ebf795a00d9c83.js",
+      "static/chunks/972-ac68a63407b5f036.js",
+      "static/chunks/145-a14c06eba457d2b2.js",
+      "static/chunks/app/product/[slug]/page-04bc24c2927f15bc.js"
     ],
     "/publications/magazine/page": [
-      "static/chunks/webpack.js",
-      "static/chunks/main-app.js",
-      "static/chunks/app/publications/magazine/page.js"
+      "static/chunks/webpack-a487581233faec3e.js",
+      "static/chunks/fd9d1056-03eebc0f1463ed16.js",
+      "static/chunks/117-bab84275528691e7.js",
+      "static/chunks/main-app-5a6c1dcf636c5268.js",
+      "static/chunks/878-04ebf795a00d9c83.js",
+      "static/chunks/972-ac68a63407b5f036.js",
+      "static/chunks/app/publications/magazine/page-188615fc35227c00.js"
     ]
   }
 }

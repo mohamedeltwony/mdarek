@@ -3,77 +3,32 @@ import Image from 'next/image'
 import Link from 'next/link'
 import { ChevronLeft, ChevronRight } from 'lucide-react'
 import { useEffect, useState } from 'react'
-
-const authors = [
-  {
-    id: 1,
-    name: "د. احمد حسن",
-    image:"/image/writer1.jpeg",
-    specialization: "فلسفة إسلامية",
-    publications: 15,
-    slug: "ahmed-hassan"
-  },
-  {
-    id: 2,
-    name: "د. سارة المنصوري",
-    image: "/image/writer2.jpeg",
-    specialization: "دراسات إسلامية نقدية",
-    publications: 12,
-    slug: "sarah-al-mansouri"
-  },
-  {
-    id: 3,
-    name: "د. محمد خان",
-    image:"/image/writer3.jpeg",
-    specialization: "حضارة إسلامية",
-    publications: 23,
-    slug: "muhammad-khan"
-  },
-  {
-    id: 4,
-    name: "د. فاطمة الزهراء",
-    image: "/image/writer4.jpeg",
-    specialization: "فكر إسلامي معاصر",
-    publications: 18,
-    slug: "fatima-al-zahra"
-  },
-  {
-    id: 5,
-    name: "د. عمر رحمن",
-    image: "/image/writer5.jpeg",
-    specialization: "أخلاق إسلامية",
-    publications: 9,
-    slug: "omar-rahman"
-  },
-  {
-    id: 6,
-    name: "د. عائشة مالك",
-    image:"/image/writer6.jpeg",
-    specialization: "دراسات ما بعد الاستعمار",
-    publications: 14,
-    slug: "aisha-malik"
-  },
-  {
-    id: 7,
-    name: "د. خالد حسن",
-    image: "/image/writer7.jpeg",
-    specialization: "دراسات مستقبلية",
-    publications: 7,
-    slug: "khalid-hassan"
-  },
-  {
-    id: 8,
-    name: "د. زينب العلي",
-    image: "/image/writer8.jpeg",
-    specialization: "الجغرافيا السياسية",
-    publications: 11,
-    slug: "zainab-ali"
-  }
-]
+import { getAuthors, transformAuthorForComponent } from '../lib/wordpress-api-integration'
 export default function AuthorsSection() {
   const [current, setCurrent] = useState(0);
+  const [authors, setAuthors] = useState([]);
+  const [loading, setLoading] = useState(true);
   // Responsive visible count
   const [visibleCount, setVisibleCount] = useState(3);
+
+  // Fetch authors from WordPress API
+  useEffect(() => {
+    const fetchAuthors = async () => {
+      try {
+        setLoading(true);
+        const authorsData = await getAuthors({ per_page: 8 });
+        const transformedAuthors = authorsData.map(transformAuthorForComponent);
+        setAuthors(transformedAuthors);
+      } catch (error) {
+        console.error('Error fetching authors:', error);
+        setAuthors([]);
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    fetchAuthors();
+  }, []);
 
   // Update visibleCount based on screen size
   useEffect(() => {
@@ -96,6 +51,27 @@ export default function AuthorsSection() {
     setCurrent((prev) => (prev === authors.length - 1 ? 0 : prev + 1));
   };
 
+  if (loading) {
+    return (
+      <div className="w-full flex flex-col items-center py-8" dir="rtl">
+        <div className="text-center">
+          <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-[#F76C5E] mx-auto"></div>
+          <p className="mt-4 text-gray-600">جاري تحميل الباحثين...</p>
+        </div>
+      </div>
+    );
+  }
+
+  if (authors.length === 0) {
+    return (
+      <div className="w-full flex flex-col items-center py-8" dir="rtl">
+        <div className="text-center">
+          <p className="text-gray-600">لا توجد بيانات للباحثين حالياً</p>
+        </div>
+      </div>
+    );
+  }
+
   return (
     <div className="w-full flex flex-col items-center  py-8" dir="rtl">
       <div className="flex justify-center items-center gap-4 w-full">
@@ -117,7 +93,7 @@ export default function AuthorsSection() {
               <div key={author.id} className="bg-white rounded-xl shadow-lg flex flex-col items-center px-8 py-8 w-full max-w-sm mx-auto">
                 <div className="w-24 h-24 mb-4">
                   <Image
-                    src={author.image}
+                    src={author.image || '/image/writer1.jpeg'}
                     alt={author.name}
                     width={96}
                     height={96}
@@ -127,7 +103,7 @@ export default function AuthorsSection() {
                 <h3 className="text-2xl font-semibold text-gray-700 mb-2">{author.name}</h3>
                 <p className="text-lg text-gray-500 mb-4 text-center">{author.specialization}</p>
                 <Link
-                  href={`/author/${author.slug}`}
+                  href={`/authors/${author.slug}`}
                   className="bg-[#F76C5E] text-white rounded-full px-8 py-3 text-lg font-medium shadow hover:bg-[#F76C5E]/90 transition-colors"
                 >
                   تصفح مقالات الكاتب

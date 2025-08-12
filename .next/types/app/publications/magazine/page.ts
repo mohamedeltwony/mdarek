@@ -1,4 +1,4 @@
-// File: D:\Web Development\Freelance Projects\New folder\Madarek\src\app\publications\magazine\page.js
+// File: /Users/mohamedeltwony/madarek/madarek_center/src/app/publications/magazine/page.js
 import * as entry from '../../../../../src/app/publications/magazine/page.js'
 import type { ResolvingMetadata, ResolvingViewport } from 'next/dist/lib/metadata/types/metadata-interface.js'
 

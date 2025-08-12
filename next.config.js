@@ -14,8 +14,12 @@ const nextConfig = {
         protocol: 'https',
         hostname: 'example.com',
       },
+      {
+        protocol: 'http',
+        hostname: 'madarek.local',
+      },
     ],
   },
 }
 
-module.exports = nextConfig 
+module.exports = nextConfig

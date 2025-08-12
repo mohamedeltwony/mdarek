@@ -4,8 +4,11 @@ import { useState, useEffect } from 'react'
 import Image from 'next/image'
 import Link from 'next/link'
 import { ChevronLeft, ChevronRight, Calendar, User } from 'lucide-react'
+import { wordpressAPI } from '@/lib/wordpress-api'
+import { getPostTitle, getPostExcerpt, getPostUrl, formatDate, filterFeaturedPosts } from '@/lib/wordpress-utils'
 
-const featuredPosts = [
+// Fallback data in case API fails
+const fallbackPosts = [
   {
     id: 1,
     title: "تطور الفكر الإسلامي في المجتمع المعاصر",
@@ -40,13 +43,76 @@ const featuredPosts = [
 
 export default function FeaturedSlider() {
   const [currentSlide, setCurrentSlide] = useState(0)
+  const [featuredPosts, setFeaturedPosts] = useState([])
+  const [loading, setLoading] = useState(true)
+  const [error, setError] = useState(null)
 
   useEffect(() => {
+    async function fetchFeaturedPosts() {
+      try {
+        setLoading(true)
+        // Fetch recent posts and filter for featured ones
+        const posts = await wordpressAPI.getPosts({ per_page: 10, orderby: 'date', order: 'desc' })
+        
+        // Filter featured posts or use the most recent ones
+        let featured = filterFeaturedPosts(posts)
+        if (featured.length === 0) {
+          // If no featured posts, use the 3 most recent posts
+          featured = posts.slice(0, 3)
+        } else if (featured.length > 3) {
+          // Limit to 3 featured posts
+          featured = featured.slice(0, 3)
+        }
+        
+        // Transform WordPress posts to slider format
+        const transformedPosts = await Promise.all(featured.map(async (post) => {
+          let imageUrl = '/image/navbar2.jpg' // Default fallback image
+          
+          // Try to get featured image
+          if (post.featured_media) {
+            try {
+              const mediaUrl = await wordpressAPI.getFeaturedImageUrl(post.featured_media, 'large')
+              if (mediaUrl) imageUrl = mediaUrl
+            } catch (err) {
+              console.warn('Failed to fetch featured image:', err)
+            }
+          }
+          
+          return {
+            id: post.id,
+            title: getPostTitle(post),
+            excerpt: getPostExcerpt(post, 200),
+            image: imageUrl,
+            category: post.meta_fields?.category_arabic || "مقالات",
+            author: "مركز مدارك", // Default author since we don't have author info in posts
+            date: post.date,
+            slug: post.slug
+          }
+        }))
+        
+        setFeaturedPosts(transformedPosts)
+        setError(null)
+      } catch (err) {
+        console.error('Failed to fetch featured posts:', err)
+        setError(err.message)
+        // Use fallback data
+        setFeaturedPosts(fallbackPosts)
+      } finally {
+        setLoading(false)
+      }
+    }
+    
+    fetchFeaturedPosts()
+  }, [])
+
+  useEffect(() => {
+    if (featuredPosts.length === 0) return
+    
     const timer = setInterval(() => {
       setCurrentSlide((prev) => (prev + 1) % featuredPosts.length)
     }, 5000)
     return () => clearInterval(timer)
-  }, [])
+  }, [featuredPosts.length])
 
   const nextSlide = () => {
     setCurrentSlide((prev) => (prev + 1) % featuredPosts.length)
@@ -58,6 +124,27 @@ export default function FeaturedSlider() {
 
   const goToSlide = (index) => {
     setCurrentSlide(index)
+  }
+
+  // Show loading state
+  if (loading) {
+    return (
+      <div className="relative h-[600px] overflow-hidden bg-gray-900 flex items-center justify-center" dir="rtl">
+        <div className="text-white text-xl">جاري التحميل...</div>
+      </div>
+    )
+  }
+
+  // Show error state with fallback
+  if (error && featuredPosts.length === 0) {
+    return (
+      <div className="relative h-[600px] overflow-hidden bg-gray-900 flex items-center justify-center" dir="rtl">
+        <div className="text-white text-center">
+          <div className="text-xl mb-2">خطأ في تحميل المحتوى</div>
+          <div className="text-sm opacity-75">سيتم عرض المحتوى الافتراضي</div>
+        </div>
+      </div>
+    )
   }
 
   return (
@@ -104,11 +191,7 @@ export default function FeaturedSlider() {
                   </div>
                   <div className="flex items-center gap-2">
                     <Calendar className="h-4 w-4" />
-                    <span>{new Date(post.date).toLocaleDateString('en-US', { 
-                      year: 'numeric', 
-                      month: 'long', 
-                      day: 'numeric' 
-                    })}</span>
+                    <span>{formatDate(post.date, 'ar-SA')}</span>
                   </div>
                 </div>
                 <Link

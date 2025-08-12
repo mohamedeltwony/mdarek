@@ -1,8 +1,13 @@
+'use client'
+
+import { useState, useEffect } from 'react'
 import Image from 'next/image'
 import Link from 'next/link'
 import { Calendar, User, Eye, ArrowLeft } from 'lucide-react'
+import { getAllMostReadContent } from '../lib/wordpress-api-integration'
 
-const mostReadPosts = [
+// Fallback data for when API is loading or fails
+const fallbackMostReadPosts = [
   {
     id: 1,
     title: "الحضارة الإسلامية في العالم الحديث: دراسة شاملة",
@@ -50,6 +55,84 @@ const mostReadPosts = [
 ]
 
 export default function MostReadContent() {
+  const [mostReadPosts, setMostReadPosts] = useState(fallbackMostReadPosts)
+  const [loading, setLoading] = useState(true)
+  const [error, setError] = useState(null)
+
+  useEffect(() => {
+    const fetchMostReadContent = async () => {
+      try {
+        setLoading(true)
+        setError(null)
+        
+        const content = await getAllMostReadContent(4)
+        
+        if (content && content.length > 0) {
+          // Transform the content to match the expected format
+          const transformedContent = content.map((item, index) => ({
+            id: item.id,
+            title: item.title,
+            excerpt: item.excerpt || item.description,
+            image: item.image || '/image/book1.jpeg',
+            category: item.category,
+            author: item.author,
+            date: item.date,
+            views: item.views || 0,
+            slug: item.slug,
+            type: item.type
+          }))
+          
+          setMostReadPosts(transformedContent)
+        } else {
+          // Use fallback data if no content is returned
+          setMostReadPosts(fallbackMostReadPosts)
+        }
+      } catch (err) {
+        console.error('Error fetching most read content:', err)
+        setError(err.message)
+        setMostReadPosts(fallbackMostReadPosts)
+      } finally {
+        setLoading(false)
+      }
+    }
+
+    fetchMostReadContent()
+  }, [])
+
+  // Helper function to get the correct link based on content type
+  const getContentLink = (post) => {
+    switch (post.type) {
+      case 'magazine':
+        return `/publications/magazine/${post.slug}`
+      case 'event':
+        return `/events/${post.slug}`
+      case 'azhar-article':
+        return `/azhar-article/${post.slug}`
+      default:
+        return `/post/${post.slug}`
+    }
+  }
+
+  if (loading) {
+    return (
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+        {[...Array(4)].map((_, index) => (
+          <div key={index} className="card animate-pulse">
+            <div className="flex flex-col md:flex-row">
+              <div className="w-full md:w-48 h-48 bg-gray-300 dark:bg-gray-700 rounded-t-lg md:rounded-l-lg md:rounded-t-none"></div>
+              <div className="flex-1 p-6">
+                <div className="h-4 bg-gray-300 dark:bg-gray-700 rounded mb-3"></div>
+                <div className="h-6 bg-gray-300 dark:bg-gray-700 rounded mb-2"></div>
+                <div className="h-4 bg-gray-300 dark:bg-gray-700 rounded mb-4"></div>
+                <div className="h-4 bg-gray-300 dark:bg-gray-700 rounded w-1/2"></div>
+              </div>
+            </div>
+          </div>
+        ))}
+      </div>
+    )
+  }
+
   return (
     <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
       {mostReadPosts.map((post, index) => (
@@ -98,7 +181,7 @@ export default function MostReadContent() {
               </div>
               
               <h3 className="text-xl font-semibold text-gray-900 dark:text-white mb-3 line-clamp-2 group-hover:text-primary transition-colors">
-                <Link href={`/post/${post.slug}`}>
+                <Link href={getContentLink(post)}>
                   {post.title}
                 </Link>
               </h3>
@@ -108,7 +191,7 @@ export default function MostReadContent() {
               </p>
               
               <Link
-                href={`/post/${post.slug}`}
+                href={getContentLink(post)}
                 className="inline-flex items-center gap-1 text-primary hover:text-primary/80 font-medium text-sm transition-colors"
               >
                 قراءة المزيد
@@ -120,4 +203,4 @@ export default function MostReadContent() {
       ))}
     </div>
   )
-} 
+}
