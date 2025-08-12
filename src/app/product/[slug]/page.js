@@ -91,15 +91,35 @@ export default function ProductPage() {
       {/* Product Details */}
       <div className="container mx-auto px-4 py-8">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
-          {/* Product Image */}
+          {/* Product Images */}
           <div className="relative">
-            <div className="aspect-[3/4] relative rounded-lg overflow-hidden bg-gray-200">
-              <Image
-                src={product.image || '/image/magazine4.jpeg'}
-                alt={product.title}
-                fill
-                className="object-cover"
-              />
+            <div className="space-y-4">
+              {/* Main Image */}
+              <div className="aspect-[3/4] relative rounded-lg overflow-hidden bg-gray-200">
+                <Image
+                  src={product.image || '/image/magazine4.jpeg'}
+                  alt={product.title}
+                  fill
+                  className="object-cover hover:scale-105 transition-transform duration-300"
+                />
+              </div>
+              
+              {/* Additional Images */}
+              {product.images && product.images.length > 1 && (
+                <div className="grid grid-cols-4 gap-2">
+                  {product.images.slice(1, 5).map((image, index) => (
+                    <div key={index} className="aspect-square overflow-hidden rounded-lg bg-gray-100">
+                      <Image
+                        src={image.src}
+                        alt={image.alt || `${product.title} - صورة ${index + 2}`}
+                        width={150}
+                        height={150}
+                        className="h-full w-full object-cover object-center hover:scale-105 transition-transform duration-200 cursor-pointer"
+                      />
+                    </div>
+                  ))}
+                </div>
+              )}
             </div>
           </div>
 
@@ -107,30 +127,59 @@ export default function ProductPage() {
           <div className="space-y-6">
             <div>
               <h1 className="text-3xl font-bold text-gray-900 mb-2">
-                {product.title}
+                {product.name || product.title}
               </h1>
               {product.categories && product.categories.length > 0 && (
                 <div className="flex flex-wrap gap-2 mb-4">
                   {product.categories.map((category, index) => (
-                    <span key={index} className="px-3 py-1 bg-magazine-primary/10 text-magazine-primary rounded-full text-sm">
-                      {category}
+                    <span key={category.id || index} className="px-3 py-1 bg-magazine-primary/10 text-magazine-primary rounded-full text-sm">
+                      {category.name || category}
                     </span>
                   ))}
                 </div>
               )}
             </div>
 
+            {/* Short Description */}
+            {(product.short_description || product.excerpt) && (
+              <div className="bg-gray-50 p-4 rounded-lg">
+                <h3 className="text-lg font-semibold mb-2 text-gray-800">نبذة مختصرة</h3>
+                <p className="text-gray-600 leading-relaxed">
+                  {(product.short_description || product.excerpt)?.replace(/<[^>]*>/g, '')}
+                </p>
+              </div>
+            )}
+
             {/* Price */}
-            <div className="text-3xl font-bold text-magazine-primary">
-              ${product.price}
+            <div className="space-y-2">
+              {(product.on_sale || (product.sale_price && parseFloat(product.sale_price) > 0) || (product.salePrice && parseFloat(product.salePrice) > 0 && parseFloat(product.salePrice) < parseFloat(product.regularPrice))) ? (
+                <div className="flex items-center gap-3">
+                  <span className="text-3xl font-bold text-red-600">
+                    {product.sale_price || product.salePrice} ر.س
+                  </span>
+                  <span className="text-xl text-gray-500 line-through">
+                    {product.regular_price || product.regularPrice} ر.س
+                  </span>
+                  <span className="px-2 py-1 bg-red-100 text-red-600 text-sm font-medium rounded">
+                    خصم {Math.round(((parseFloat(product.regular_price || product.regularPrice) - parseFloat(product.sale_price || product.salePrice)) / parseFloat(product.regular_price || product.regularPrice)) * 100)}%
+                  </span>
+                </div>
+              ) : (
+                <div className="text-3xl font-bold text-magazine-primary">
+                  {product.price || product.regular_price || product.regularPrice} ر.س
+                </div>
+              )}
             </div>
 
             {/* Stock Status */}
             <div className="flex items-center gap-2">
-              {product.inStock ? (
+              {(product.stock_status === 'instock' || product.inStock) ? (
                 <>
                   <div className="w-3 h-3 bg-green-500 rounded-full"></div>
                   <span className="text-green-600 font-medium">متوفر في المخزون</span>
+                  {product.stock_quantity && (
+                    <span className="text-sm text-gray-500">({product.stock_quantity} قطعة متوفرة)</span>
+                  )}
                 </>
               ) : (
                 <>
@@ -140,56 +189,163 @@ export default function ProductPage() {
               )}
             </div>
 
-            {/* Description */}
-            {product.description && (
-              <div className="prose prose-gray max-w-none">
-                <h3 className="text-lg font-semibold mb-2">وصف المنتج</h3>
+            {/* Product Attributes */}
+            {product.attributes && product.attributes.length > 0 && (
+              <div className="space-y-3">
+                <h3 className="text-lg font-semibold text-gray-900">المواصفات</h3>
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+                  {product.attributes.map((attribute) => (
+                    <div key={attribute.id} className="border rounded-lg p-3">
+                      <label className="block text-sm font-medium text-gray-700 mb-2">
+                        {attribute.name}
+                      </label>
+                      <div className="flex flex-wrap gap-2">
+                        {attribute.options.map((option, index) => (
+                          <span
+                            key={index}
+                            className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-gray-100 text-gray-800 cursor-pointer hover:bg-gray-200"
+                          >
+                            {option}
+                          </span>
+                        ))}
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            )}
+
+        {/* Product Description and Details */}
+        <div className="mt-12">
+          <div className="border-b border-gray-200">
+            <nav className="-mb-px flex space-x-8" aria-label="Tabs">
+              <button className="border-magazine-primary text-magazine-primary border-b-2 whitespace-nowrap py-4 px-1 font-medium text-sm">
+                الوصف التفصيلي
+              </button>
+              <button className="border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300 whitespace-nowrap py-4 px-1 border-b-2 font-medium text-sm">
+                المواصفات
+              </button>
+              <button className="border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300 whitespace-nowrap py-4 px-1 border-b-2 font-medium text-sm">
+                المراجعات
+              </button>
+            </nav>
+          </div>
+          <div className="py-6">
+            <div className="prose prose-lg max-w-none">
+              {product.description ? (
                 <div 
-                  className="text-gray-600 leading-relaxed"
+                  className="text-gray-700 leading-relaxed"
                   dangerouslySetInnerHTML={{ __html: product.description }}
                 />
+              ) : (
+                <p className="text-gray-600 leading-relaxed">
+                  لا يوجد وصف تفصيلي متاح للمنتج.
+                </p>
+              )}
+              
+              {/* Additional Product Information */}
+              <div className="mt-8 grid grid-cols-1 md:grid-cols-2 gap-6">
+                {product.weight && (
+                  <div className="bg-gray-50 p-4 rounded-lg">
+                    <h4 className="font-semibold text-gray-900 mb-2">الوزن</h4>
+                    <p className="text-gray-600">{product.weight} كيلو</p>
+                  </div>
+                )}
+                
+                {product.dimensions && (
+                  <div className="bg-gray-50 p-4 rounded-lg">
+                    <h4 className="font-semibold text-gray-900 mb-2">الأبعاد</h4>
+                    <p className="text-gray-600">
+                      {product.dimensions.length} × {product.dimensions.width} × {product.dimensions.height} سم
+                    </p>
+                  </div>
+                )}
+                
+                {product.downloadable && (
+                  <div className="bg-blue-50 p-4 rounded-lg">
+                    <h4 className="font-semibold text-blue-900 mb-2">منتج رقمي</h4>
+                    <p className="text-blue-700">سيتم إرسال رابط التحميل بعد إتمام عملية الشراء</p>
+                  </div>
+                )}
+                
+                {product.tags && product.tags.length > 0 && (
+                  <div className="bg-gray-50 p-4 rounded-lg">
+                    <h4 className="font-semibold text-gray-900 mb-2">العلامات</h4>
+                    <div className="flex flex-wrap gap-2">
+                      {product.tags.map((tag) => (
+                        <span
+                          key={tag.id}
+                          className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-gray-200 text-gray-800"
+                        >
+                          {tag.name}
+                        </span>
+                      ))}
+                    </div>
+                  </div>
+                )}
               </div>
-            )}
+            </div>
+          </div>
+        </div>
 
             {/* Quantity and Actions */}
-            {product.inStock && (
-              <div className="space-y-4">
-                <div className="flex items-center gap-4">
-                  <label className="font-medium text-gray-700">الكمية:</label>
-                  <div className="flex items-center border border-gray-300 rounded-lg">
-                    <button
-                      onClick={() => setQuantity(Math.max(1, quantity - 1))}
-                      className="px-3 py-2 hover:bg-gray-100"
-                    >
-                      -
-                    </button>
-                    <span className="px-4 py-2 border-x border-gray-300">{quantity}</span>
-                    <button
-                      onClick={() => setQuantity(quantity + 1)}
-                      className="px-3 py-2 hover:bg-gray-100"
-                    >
-                      +
-                    </button>
-                  </div>
-                </div>
-
-                <div className="flex gap-4">
+            <div className="space-y-4">
+              <div className="flex items-center gap-4">
+                <label className="font-medium text-gray-700">الكمية:</label>
+                <div className="flex items-center border border-gray-300 rounded-lg">
                   <button
-                    onClick={handleBuyNow}
-                    className="flex-1 btn-primary flex items-center justify-center gap-2"
+                    onClick={() => setQuantity(Math.max(1, quantity - 1))}
+                    className="px-3 py-2 hover:bg-gray-100"
+                    disabled={!(product.stock_status === 'instock' || product.inStock)}
                   >
-                    <ShoppingCart className="h-5 w-5" />
-                    شراء الآن
+                    -
                   </button>
+                  <span className="px-4 py-2 border-x border-gray-300">{quantity}</span>
                   <button
-                    onClick={handleAddToCart}
-                    className="flex-1 btn-outline flex items-center justify-center gap-2"
+                    onClick={() => setQuantity(quantity + 1)}
+                    className="px-3 py-2 hover:bg-gray-100"
+                    disabled={!(product.stock_status === 'instock' || product.inStock)}
                   >
-                    إضافة للسلة
+                    +
                   </button>
                 </div>
               </div>
-            )}
+
+              <div className="flex gap-4">
+                <button
+                  onClick={handleBuyNow}
+                  className={`flex-1 flex items-center justify-center gap-2 py-3 px-6 rounded-lg font-medium transition-colors ${
+                    (product.stock_status === 'instock' || product.inStock)
+                      ? 'bg-magazine-primary text-white hover:bg-magazine-primary/90'
+                      : 'bg-gray-300 text-gray-500 cursor-not-allowed'
+                  }`}
+                  disabled={!(product.stock_status === 'instock' || product.inStock)}
+                >
+                  <ShoppingCart className="h-5 w-5" />
+                  {(product.stock_status === 'instock' || product.inStock) ? 'شراء الآن' : 'غير متوفر'}
+                </button>
+                <button
+                  onClick={handleAddToCart}
+                  className={`flex-1 flex items-center justify-center gap-2 py-3 px-6 rounded-lg font-medium transition-colors border ${
+                    (product.stock_status === 'instock' || product.inStock)
+                      ? 'border-magazine-primary text-magazine-primary hover:bg-magazine-primary/10'
+                      : 'border-gray-300 text-gray-500 cursor-not-allowed'
+                  }`}
+                  disabled={!(product.stock_status === 'instock' || product.inStock)}
+                >
+                  {(product.stock_status === 'instock' || product.inStock) ? 'إضافة للسلة' : 'غير متوفر'}
+                </button>
+              </div>
+              
+              {/* Purchase Note */}
+              {product.purchase_note && (
+                <div className="bg-blue-50 border border-blue-200 rounded-lg p-3">
+                  <p className="text-blue-800 text-sm">
+                    <strong>ملاحظة:</strong> {product.purchase_note}
+                  </p>
+                </div>
+              )}
+            </div>
 
             {/* Features */}
             <div className="border-t pt-6">
@@ -217,7 +373,7 @@ export default function ProductPage() {
             </div>
           </div>
         </div>
-      </div>
-    </div>
-  )
+       </div>
+     </div>
+   )
 }

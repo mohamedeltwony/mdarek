@@ -45,34 +45,79 @@ export async function GET(request) {
   } catch (error) {
     console.error('Error fetching WooCommerce products:', error);
     
-    // Return fallback data in case of error
+    // Return fallback data in case of error - Single Product
     const fallbackData = [
       {
         id: 1,
-        name: 'مجلة بوست-دلوج - العدد الحالي',
-        slug: 'post-deluge-magazine-current-issue',
-        price: '25.00',
-        regular_price: '25.00',
-        sale_price: '',
-        stock_status: 'instock',
-        description: 'استكشاف تقاطع الفكر الإسلامي والتكنولوجيا الرقمية، وفحص كيفية تكيف الحكمة التقليدية مع المشهد الرقمي الحديث.',
-        short_description: 'الفكر الإسلامي في العصر الرقمي',
+        name: "product 06",
+        slug: "product-06",
+        description: "<p>وصف تفصيلي شامل للمنتج 06 - منتج عالي الجودة مصمم خصيصاً لتلبية احتياجاتك المتنوعة. يتميز هذا المنتج بالمواصفات التقنية المتقدمة والتصميم الأنيق الذي يجمع بين الوظائف العملية والجمالية.</p><p>المنتج مصنوع من مواد عالية الجودة تضمن الاستدامة والمتانة لفترات طويلة. كما يأتي مع ضمان شامل وخدمة عملاء متميزة.</p>",
+        short_description: "منتج 06 عالي الجودة - تصميم أنيق ووظائف متقدمة تلبي جميع احتياجاتك اليومية",
+        price: "89.99",
+        regular_price: "119.99",
+        sale_price: "89.99",
+        stock_status: "instock",
+        stock_quantity: 15,
         images: [
           {
-            src: '/image/magazine4.jpeg',
-            alt: 'مجلة بوست-دلوج'
+            src: "/image/product06.jpeg",
+            alt: "product 06 - منتج عالي الجودة"
+          },
+          {
+            src: "/image/magazine4.jpeg",
+            alt: "product 06 - عرض إضافي"
           }
         ],
         categories: [
           {
             id: 1,
-            name: 'مجلة',
-            slug: 'magazine'
+            name: "منتجات مميزة",
+            slug: "featured-products"
+          },
+          {
+            id: 2,
+            name: "منتجات عامة",
+            slug: "general-products"
           }
         ],
+        tags: [
+          {
+            id: 1,
+            name: "جودة عالية",
+            slug: "high-quality"
+          },
+          {
+            id: 2,
+            name: "تصميم أنيق",
+            slug: "elegant-design"
+          }
+        ],
+        attributes: [
+          {
+            id: 1,
+            name: "اللون",
+            options: ["أزرق", "أسود", "أبيض"]
+          },
+          {
+            id: 2,
+            name: "الحجم",
+            options: ["صغير", "متوسط", "كبير"]
+          }
+        ],
+        downloadable: false,
+        downloads: [],
+        purchase_note: "شكراً لاختيارك منتجنا! ستحصل على دليل الاستخدام مع المنتج.",
+        date_created: new Date().toISOString(),
         featured: true,
-        downloadable: true,
-        date_created: new Date().toISOString()
+        on_sale: true,
+        status: "publish",
+        catalog_visibility: "visible",
+        weight: "0.5",
+        dimensions: {
+          length: "10",
+          width: "8",
+          height: "3"
+        }
       }
     ];
     

@@ -1,6 +1,9 @@
+'use client'
+
+import { useState, useEffect } from 'react'
 import Image from 'next/image'
 import Link from 'next/link'
-import { ArrowLeft, Calendar, Users, BookOpen, TrendingUp } from 'lucide-react'
+import { ArrowLeft, Calendar, Users, BookOpen, TrendingUp, ShoppingBag } from 'lucide-react'
 import FeaturedSlider from '../components/FeaturedSlider'
 import LatestContent from '../components/LatestContent'
 import MostReadContent from '../components/MostReadContent'
@@ -9,6 +12,8 @@ import AuthorsSection from '../components/AuthorsSection'
 import EventSchedule from '../components/EventSchedule'
 import Magazine from '@/components/Magazine'
 import AzharArticles from '@/components/AzharArticles'
+import { ProductGrid } from '@/components/ProductCard'
+import { getWooCommerceProducts, transformWooCommerceProductForComponent } from '@/lib/wordpress-api-integration'
 
 
 const currentIssue = {
@@ -20,6 +25,33 @@ const currentIssue = {
   price: "$25.00"
 }
 export default function HomePage() {
+  const [featuredProducts, setFeaturedProducts] = useState([])
+  const [productsLoading, setProductsLoading] = useState(true)
+
+  useEffect(() => {
+    async function loadFeaturedProducts() {
+      try {
+        setProductsLoading(true)
+        const productsData = await getWooCommerceProducts({
+          per_page: 4,
+          featured: true,
+          status: 'publish'
+        })
+        
+        if (productsData && Array.isArray(productsData)) {
+          const transformedProducts = productsData.map(transformWooCommerceProductForComponent)
+          setFeaturedProducts(transformedProducts)
+        }
+      } catch (err) {
+        console.error('Error loading featured products:', err)
+      } finally {
+        setProductsLoading(false)
+      }
+    }
+
+    loadFeaturedProducts()
+  }, [])
+
   return (
     <div className="min-h-screen font-kufi" dir="rtl">
       {/* قسم البطل مع السلايدر المميز */}
@@ -48,6 +80,35 @@ export default function HomePage() {
             </Link>
           </div>
           <LatestContent />
+        </div>
+      </section>
+
+      {/* قسم المنتجات المميزة */}
+      <section className="py-10 sm:py-12 md:py-16 bg-white dark:bg-dark-surface" dir="rtl">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between mb-6 sm:mb-8 gap-4">
+            <div>
+              <h2 className="text-2xl sm:text-3xl font-bold text-gray-900 dark:text-white mb-2">
+                منتجاتنا المميزة
+              </h2>
+              <p className="text-sm sm:text-base text-gray-600 dark:text-gray-400">
+                اكتشف مجموعتنا المختارة من الكتب والمجلات والدورات التعليمية
+              </p>
+            </div>
+            <Link 
+              href="/products" 
+              className="btn-primary flex items-center gap-2 text-sm sm:text-base"
+            >
+              <ShoppingBag className="h-4 w-4" />
+              عرض جميع المنتجات
+              <ArrowLeft className="h-4 w-4" />
+            </Link>
+          </div>
+          <ProductGrid 
+            products={featuredProducts} 
+            loading={productsLoading}
+            className="grid-cols-1 md:grid-cols-2 lg:grid-cols-4"
+          />
         </div>
       </section>
       

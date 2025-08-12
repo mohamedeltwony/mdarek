@@ -1,6 +1,11 @@
+'use client'
+
+import { useState, useEffect } from 'react'
 import Image from 'next/image'
 import Link from 'next/link'
-import { BookOpen, Download, Users, ArrowLeft } from 'lucide-react'
+import { BookOpen, Download, Users, ArrowLeft, ShoppingCart } from 'lucide-react'
+import { getCurrentMagazineProduct, getMagazineProducts, transformWooCommerceProductForComponent } from '@/lib/wordpress-api-integration'
+import ProductCard from './ProductCard'
 
 const currentIssue = {
   title: "مجلة بوست-دلوج",
